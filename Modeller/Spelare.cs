@@ -50,7 +50,10 @@ public class Spelare
     public bool Kop(Egendom egendom)
     {
         if (!Betala(egendom.HamtaPris()))
+        {
+            HanteraBankrutt();
             return false;
+        }
         
         _egendomar.Add(egendom);
         egendom.SattAgare(this);
@@ -72,8 +75,9 @@ public class Spelare
         {
             _pengar += 200;
             _position -= 40;
+            return true;
         }
-        return true;
+        return false;
     }
 
     private bool KanSalja(Egendom egendom)
