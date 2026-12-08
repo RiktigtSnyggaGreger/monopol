@@ -1,0 +1,111 @@
+namespace Monopol.Modeller;
+
+public class Spelare
+{
+    public string Namn { get; }
+    private int _pengar = 1500;
+    private int _position = 0;
+    private bool _iFangelse = false;
+    private int _rundorIFangelse = 0;
+    private bool _arBankrutt = false;
+    private List<Egendom> _egendomar = new();
+
+    public Spelare(string namn)
+    {
+        Namn = namn;
+    }
+
+    public int Pengar()
+    {
+        return _pengar;
+    }
+
+    public int Position()
+    {
+        return _position;
+    }
+
+    public bool ArBankrutt()
+    {
+        return _arBankrutt;
+    }
+
+    public void TaEmot(int belopp)
+    {
+        _pengar += belopp;
+    }
+
+    public bool Betala(int belopp)
+    {
+        if (!HarRad(belopp))
+        {
+            HanteraBankrutt();
+            return false;
+        }
+
+        _pengar -= belopp;
+        return true;
+    }
+
+    public bool Kop(Egendom egendom)
+    {
+        if (!Betala(egendom.HamtaPris()))
+            return false;
+        
+        _egendomar.Add(egendom);
+        egendom.SattAgare(this);
+        return true;
+    }
+
+    public void GaTillFangelse()
+    {
+        _iFangelse = true;
+        _position = 10;
+        _rundorIFangelse = 0;
+    }
+
+    public bool Flytta(int steg)
+    {
+        _position += steg;
+
+        if (_position >= 40)
+        {
+            _pengar += 200;
+            _position -= 40;
+        }
+        return true;
+    }
+
+    private bool KanSalja(Egendom egendom)
+    {
+        return _egendomar.Contains(egendom);
+    }
+
+    public bool Salj(Egendom egendom)
+    {
+        if (!KanSalja(egendom))
+            return false;
+
+        _egendomar.Remove(egendom);
+        egendom.SattAgare(null);
+        _pengar += egendom.HamtaPris() / 2;
+        return true;
+    }
+
+    private bool HarRad(int belopp)
+    {
+        return _pengar >= belopp;
+    }
+
+    private void HanteraBankrutt()
+    {
+        _arBankrutt = true;
+        foreach (var e in _egendomar)
+        {
+            e.SattAgare(null);
+        }
+        _egendomar.Clear();
+    }
+}
+
+
