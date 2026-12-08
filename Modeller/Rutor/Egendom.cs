@@ -1,11 +1,13 @@
-namespace Monopol.Modeller;
+using Monopol.Modeller;
 
-public class Egendom: Ruta
+namespace Monopol.Modeller.Rutor;
+
+public abstract class Egendom : Ruta
 {
-    private int _pris;
+    private readonly int _pris;
     private Spelare? _agare;
 
-    public Egendom(string namn, int pris) : base(namn)
+    protected Egendom(string namn, int pris) : base(namn)
     {
         _pris = pris;
     }
@@ -15,27 +17,22 @@ public class Egendom: Ruta
         return _pris;
     }
 
-    public Spelare? HämtaAgare()
+    public Spelare? HamtaAgare()
     {
         return _agare;
     }
 
-    public void SattAgare(Spelare? spelare)
+    internal void SattAgare(Spelare? spelare)
     {
         _agare = spelare;
     }
+
     public bool ArLedig()
     {
         return _agare == null;
     }
 
-    public int BeraknaHyra()
-    {
-        if (_agare == null)
-            return 0;
-
-        return _pris / 10;
-    }
+    public abstract int BeraknaHyra(int tarningsslag = 0);
 
     public override string LandaPa(Spelare spelare)
     {
@@ -47,5 +44,4 @@ public class Egendom: Ruta
 
         return $"{spelare.Namn} landade på {Namn} och ska betala {BeraknaHyra()} kr i hyra.";
     }
-
 }

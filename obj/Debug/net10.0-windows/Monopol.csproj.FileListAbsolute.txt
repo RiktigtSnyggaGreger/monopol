@@ -18,3 +18,4 @@ C:\TE4\Monopol\obj\Debug\net10.0-windows\refint\Monopol.dll
 C:\TE4\Monopol\obj\Debug\net10.0-windows\Monopol.pdb
 C:\TE4\Monopol\obj\Debug\net10.0-windows\Monopol.genruntimeconfig.cache
 C:\TE4\Monopol\obj\Debug\net10.0-windows\ref\Monopol.dll
+C:\TE4\Monopol\obj\Debug\net10.0-windows\Monopol.sourcelink.json

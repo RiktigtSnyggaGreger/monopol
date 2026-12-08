@@ -1,3 +1,5 @@
+using Monopol.Modeller.Rutor;
+
 namespace Monopol.Modeller;
 
 public class Spelare
@@ -8,7 +10,8 @@ public class Spelare
     private bool _iFangelse = false;
     private int _rundorIFangelse = 0;
     private bool _arBankrutt = false;
-    private List<Egendom> _egendomar = new();
+    private readonly List<Egendom> _egendomar = new();
+    private readonly List<Kort> _sparadeKort = new();
 
     public Spelare(string namn)
     {
@@ -25,10 +28,32 @@ public class Spelare
         return _position;
     }
 
+    public bool IFangelse()
+    {
+        return _iFangelse;
+    }
+
+    public int RundorIFangelse()
+    {
+        return _rundorIFangelse;
+    }
+
     public bool ArBankrutt()
     {
         return _arBankrutt;
     }
+
+    public int AntalEgendomarAvTyp<T>() where T : Egendom
+    {
+        return _egendomar.OfType<T>().Count();
+    }
+
+    public void SparaKort(Kort kort)
+    {
+        _sparadeKort.Add(kort);
+    }
+
+    public IReadOnlyList<Kort> SparadeKort => _sparadeKort;
 
     public void TaEmot(int belopp)
     {
@@ -49,12 +74,10 @@ public class Spelare
 
     public bool Kop(Egendom egendom)
     {
-        if (!Betala(egendom.HamtaPris()))
-        {
-            HanteraBankrutt();
+        if (!egendom.ArLedig() || !HarRad(egendom.HamtaPris()))
             return false;
-        }
-        
+
+        Betala(egendom.HamtaPris());
         _egendomar.Add(egendom);
         egendom.SattAgare(this);
         return true;
@@ -73,10 +96,10 @@ public class Spelare
 
         if (_position >= 40)
         {
-            _pengar += 200;
             _position -= 40;
             return true;
         }
+
         return false;
     }
 
@@ -111,5 +134,3 @@ public class Spelare
         _egendomar.Clear();
     }
 }
-
-
