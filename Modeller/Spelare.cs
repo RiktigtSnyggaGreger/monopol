@@ -91,6 +91,16 @@ public class Spelare
         _position = 10;
         _rundorIFangelse = 0;
     }
+    public void LamnaFangelse()
+    {
+        _iFangelse = false;
+        _rundorIFangelse = 0;
+    }
+
+    public void OkaRundorIFangelse()
+    {
+        _rundorIFangelse++;
+    }
 
     public bool Flytta(int steg)
     {

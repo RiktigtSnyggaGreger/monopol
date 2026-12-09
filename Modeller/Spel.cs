@@ -3,6 +3,8 @@ namespace Monopol.Modeller;
 
 public class Spel
 {
+    private int _antalLikaIRad = 0;
+    public bool FarSlaIgen { get; private set; }
     private readonly List<Spelare> _spelare;
     private Spelare _aktuell;
     private int _aktuellIndex;
@@ -64,15 +66,30 @@ public class Spel
 
     public string SpelaTur()
     {
+        FarSlaIgen = false;
+
         if (_aktuell.IFangelse())
-        {
-            HanteraFangelse();
-            return $"{_aktuell.Namn} är i fängelse.";
-        }
+            return HanteraFangelse();
 
         int slag1 = _tarning[0].Sla();
         int slag2 = _tarning[1].Sla();
         int slag = slag1 + slag2;
+
+        if (slag1 == slag2)
+        {
+            _antalLikaIRad++;
+            if (_antalLikaIRad == 3)
+            {
+                _aktuell.GaTillFangelse();
+                _antalLikaIRad = 0;
+                return $"{_aktuell.Namn} slog lika ({slag1} + {slag2}) tre gånger i rad och hamnar i fängelse!";
+            }
+            FarSlaIgen = true;
+        }
+        else
+        {
+            _antalLikaIRad = 0;
+        }
 
         bool passeradeGa = _aktuell.Flytta(slag);
         string text = $"{_aktuell.Namn} slog {slag1} + {slag2} = {slag}.";
@@ -86,11 +103,20 @@ public class Spel
         var ruta = _brade.HamtaRuta(_aktuell.Position());
         string landningsText = ruta.LandaPa(_aktuell, slag);
 
+        // Om spelaren precis hamnade i fängelse på rutan får den inte slå igen
+        if (_aktuell.IFangelse())
+        {
+            FarSlaIgen = false;
+            _antalLikaIRad = 0;
+        }
+
         return $"{text} {landningsText}";
     }
 
     public void NastaSpelare()
     {
+        _antalLikaIRad = 0;
+        FarSlaIgen = false;
         for (int i = 0; i < _spelare.Count; i++)
         {
             _aktuellIndex = (_aktuellIndex + 1) % _spelare.Count;
@@ -120,8 +146,53 @@ public class Spel
         return kort;
     }
 
-    public void HanteraFangelse()
+    public string BetalaUrFangelse()
     {
-        // TODO: Implementera fängelseregler (slå lika, betala böter eller använd sparat kort)
+        if (!_aktuell.IFangelse())
+            return $"{_aktuell.Namn} är inte i fängelse.";
+
+        if (!_aktuell.Betala(50))
+            return $"{_aktuell.Namn} hade inte råd med 50 kr i böter och gick i bankrutt!";
+
+        _aktuell.LamnaFangelse();
+        return $"{_aktuell.Namn} betalade 50 kr och lämnade fängelset.";
+    }
+
+    public string HanteraFangelse()
+    {
+        int slag1 = _tarning[0].Sla();
+        int slag2 = _tarning[1].Sla();
+        int slag = slag1 + slag2;
+
+        if (slag1 == slag2)
+        {
+            _aktuell.LamnaFangelse();
+            bool passeradeGa = _aktuell.Flytta(slag);
+            if (passeradeGa)
+                _bank.BetalaLon(_aktuell);
+
+            var ruta = _brade.HamtaRuta(_aktuell.Position());
+            string landning = ruta.LandaPa(_aktuell, slag);
+            return $"{_aktuell.Namn} slog lika ({slag1} + {slag2}) och slipper ut ur fängelset! {landning}";
+        }
+
+        _aktuell.OkaRundorIFangelse();
+
+        if (_aktuell.RundorIFangelse() >= 3)
+        {
+            if (!_aktuell.Betala(50))
+                return $"{_aktuell.Namn} slog {slag1} + {slag2} (runda 3), hade inte råd med 50 kr i böter och gick i bankrutt!";
+
+            _aktuell.LamnaFangelse();
+            bool passeradeGa = _aktuell.Flytta(slag);
+            if (passeradeGa)
+                _bank.BetalaLon(_aktuell);
+
+            var ruta = _brade.HamtaRuta(_aktuell.Position());
+            string landning = ruta.LandaPa(_aktuell, slag);
+            return $"{_aktuell.Namn} betalade 50 kr efter 3 rundor i fängelse och flyttade {slag} steg. {landning}";
+        }
+
+        return $"{_aktuell.Namn} slog {slag1} + {slag2} och blir kvar i fängelset (runda {_aktuell.RundorIFangelse()}/3).";
     }
 }
