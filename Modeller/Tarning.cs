@@ -4,7 +4,10 @@ public class Tarning
 {
     private int _varde;
 
-    public int Varde => _varde;
+    public int Varde() 
+    {
+        return _varde;
+    }
 
     public int Sla()
     {

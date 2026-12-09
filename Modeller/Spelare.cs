@@ -53,15 +53,23 @@ public class Spelare
         _sparadeKort.Add(kort);
     }
 
-    public IReadOnlyList<Kort> SparadeKort => _sparadeKort;
+    public IReadOnlyList<Kort> SparadeKort()
+    {
+        return _sparadeKort.AsReadOnly();
+    }
 
     public void TaEmot(int belopp)
     {
+        if (belopp < 0)
+            throw new ArgumentException("Beloppet kan inte vara negativt.", nameof(belopp));
         _pengar += belopp;
     }
 
     public bool Betala(int belopp)
     {
+        if (belopp < 0)
+            throw new ArgumentException("Beloppet kan inte vara negativt.", nameof(belopp));
+
         if (!HarRad(belopp))
         {
             HanteraBankrutt();
@@ -74,6 +82,9 @@ public class Spelare
 
     public bool Kop(Egendom egendom, int? pris = null)
     {
+        if (_arBankrutt)
+            return false;
+
         int kostnad = pris ?? egendom.HamtaPris();
 
         if (!egendom.ArLedig() || kostnad < 0 || !HarRad(kostnad))
@@ -104,6 +115,9 @@ public class Spelare
 
     public bool Flytta(int steg)
     {
+        if (_position < 0 || steg < 0)
+            return false;
+
         _position += steg;
 
         if (_position >= 40)
@@ -138,6 +152,7 @@ public class Spelare
 
     private void HanteraBankrutt()
     {
+        _pengar = 0;
         _arBankrutt = true;
         foreach (var e in _egendomar)
         {

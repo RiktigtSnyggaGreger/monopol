@@ -66,7 +66,19 @@ public class Spel
 
     public string SpelaTur()
     {
+        var aktiva = _spelare.Where(s => !s.ArBankrutt()).ToList();
+        if (aktiva.Count == 1)
+            return $"Spelet är över! Vinnaren är { aktiva[0].Namn }.";
+
         FarSlaIgen = false;
+
+        if (_aktuell.ArBankrutt())
+        {
+            string namn = _aktuell.Namn;
+            NastaSpelare();
+            return $"{namn} är bankrutt och kan inte spela sin tur.";
+        }
+
 
         if (_aktuell.IFangelse())
             return HanteraFangelse();
@@ -104,7 +116,7 @@ public class Spel
         string landningsText = ruta.LandaPa(_aktuell, slag);
 
         // Om spelaren precis hamnade i fängelse på rutan får den inte slå igen
-        if (_aktuell.IFangelse())
+        if (_aktuell.IFangelse() || _aktuell.ArBankrutt())
         {
             FarSlaIgen = false;
             _antalLikaIRad = 0;
@@ -148,14 +160,17 @@ public class Spel
 
     public string BetalaUrFangelse()
     {
+        const int fangelseBoter = 50;
+
         if (!_aktuell.IFangelse())
             return $"{_aktuell.Namn} är inte i fängelse.";
 
-        if (!_aktuell.Betala(50))
-            return $"{_aktuell.Namn} hade inte råd med 50 kr i böter och gick i bankrutt!";
+        if (_aktuell.Pengar() < fangelseBoter)
+            return $"{_aktuell.Namn} inte råd med {fangelseBoter} kr och får slå tärningarna istället.";
 
+        _aktuell.Betala(fangelseBoter);
         _aktuell.LamnaFangelse();
-        return $"{_aktuell.Namn} betalade 50 kr och lämnade fängelset.";
+        return $"{_aktuell.Namn} betalade {fangelseBoter} kr och lämnade fängelset.";
     }
 
     public string HanteraFangelse()
