@@ -11,7 +11,7 @@ public class Skattruta : Ruta
         _belopp = belopp;
     }
 
-    public override string LandaPa(Spelare spelare)
+    public override string LandaPa(Spelare spelare, int tarningsslag = 0)
     {
         spelare.Betala(_belopp);
         return $"{spelare.Namn} landade på {Namn} och betalade {_belopp} kr i skatt.";

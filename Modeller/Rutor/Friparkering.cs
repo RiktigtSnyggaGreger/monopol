@@ -8,7 +8,7 @@ public class Friparkering : Ruta
     {
     }
 
-    public override string LandaPa(Spelare spelare)
+    public override string LandaPa(Spelare spelare, int tarningsslag = 0)
     {
         return $"{spelare.Namn} landade på {Namn}.";
     }

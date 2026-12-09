@@ -13,8 +13,14 @@ public class Gata : Egendom
         _antalHus = 0;
     }
 
-    public string Farg => _farg;
-    public int AntalHus => _antalHus;
+    public string Farg()
+    {
+        return _farg;
+    }
+    public int AntalHus()
+    {
+        return _antalHus;
+    }
 
     public override int BeraknaHyra(int tarningsslag = 0)
     {

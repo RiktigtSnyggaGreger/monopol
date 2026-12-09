@@ -11,5 +11,5 @@ public abstract class Ruta
         Namn = namn;
     }
 
-    public abstract string LandaPa(Spelare spelare);
+    public abstract string LandaPa(Spelare spelare, int tarningsslag = 0);
 }

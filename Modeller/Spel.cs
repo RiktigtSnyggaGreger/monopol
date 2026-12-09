@@ -1,3 +1,4 @@
+using Monopol.Modeller.Rutor;
 namespace Monopol.Modeller;
 
 public class Spel
@@ -28,24 +29,64 @@ public class Spel
         _allmanning = allmanning;
     }
 
+    public Egendom? HamtaKopbarEgendom()
+    {
+        var ruta = _brade.HamtaRuta(_aktuell.Position());
+        if (ruta is Egendom egendom && egendom.ArLedig())
+        {
+            return egendom;
+        }
+        return null;
+    }
+
+    public string KopAktuellEgendom()
+    {
+        var egendom = HamtaKopbarEgendom();
+        if (egendom == null)
+            return "Det finns ingen ledig egendom att köpa på den här rutan.";
+
+        if (_aktuell.Kop(egendom))
+            return $"{_aktuell.Namn} köpte {egendom.Namn} för {egendom.HamtaPris()} kr.";
+
+        return $"{_aktuell.Namn} har inte råd att köpa {egendom.Namn} ({egendom.HamtaPris()} kr).";
+    }
+
+    public string AuktioneraAktuellEgendom(Dictionary<Spelare, int> bud)
+    {
+        var egendom = HamtaKopbarEgendom();
+        if (egendom == null)
+            return "Det finns ingen ledig egendom att auktionera ut på den här rutan.";
+
+        return _bank.Auktion(egendom, bud);
+    }
+
     public Spelare AktuellSpelare => _aktuell;
 
-    public void SpelaTur()
+    public string SpelaTur()
     {
         if (_aktuell.IFangelse())
         {
             HanteraFangelse();
-            return;
+            return $"{_aktuell.Namn} är i fängelse.";
         }
 
-        int slag = _tarning[0].Sla() + _tarning[1].Sla();
+        int slag1 = _tarning[0].Sla();
+        int slag2 = _tarning[1].Sla();
+        int slag = slag1 + slag2;
+
         bool passeradeGa = _aktuell.Flytta(slag);
+        string text = $"{_aktuell.Namn} slog {slag1} + {slag2} = {slag}.";
 
         if (passeradeGa)
+        {
             _bank.BetalaLon(_aktuell);
+            text += " Passerade Gå och fick lön!";
+        }
 
         var ruta = _brade.HamtaRuta(_aktuell.Position());
-        ruta.LandaPa(_aktuell);
+        string landningsText = ruta.LandaPa(_aktuell, slag);
+
+        return $"{text} {landningsText}";
     }
 
     public void NastaSpelare()

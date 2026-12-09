@@ -34,7 +34,7 @@ public abstract class Egendom : Ruta
 
     public abstract int BeraknaHyra(int tarningsslag = 0);
 
-    public override string LandaPa(Spelare spelare)
+    public override string LandaPa(Spelare spelare, int tarningsslag = 0)
     {
         if (ArLedig())
             return $"{spelare.Namn} landade på {Namn}, som är till salu för {_pris} kr.";
@@ -42,6 +42,14 @@ public abstract class Egendom : Ruta
         if (_agare == spelare)
             return $"{spelare.Namn} landade på sin egen egendom {Namn}.";
 
-        return $"{spelare.Namn} landade på {Namn} och ska betala {BeraknaHyra()} kr i hyra.";
+        int hyra = BeraknaHyra(tarningsslag);
+
+        if (spelare.Betala(hyra))
+        {
+            _agare!.TaEmot(hyra);
+            return $"{spelare.Namn} landade på {Namn} och betalade {hyra} kr i hyra till {_agare.Namn}.";
+        }
+
+        return $"{spelare.Namn} hade inte råd med {hyra} kr i hyra på {Namn} och gick i bankrutt!";
     }
 }

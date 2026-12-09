@@ -72,12 +72,14 @@ public class Spelare
         return true;
     }
 
-    public bool Kop(Egendom egendom)
+    public bool Kop(Egendom egendom, int? pris = null)
     {
-        if (!egendom.ArLedig() || !HarRad(egendom.HamtaPris()))
+        int kostnad = pris ?? egendom.HamtaPris();
+
+        if (!egendom.ArLedig() || kostnad < 0 || !HarRad(kostnad))
             return false;
 
-        Betala(egendom.HamtaPris());
+        Betala(kostnad);
         _egendomar.Add(egendom);
         egendom.SattAgare(this);
         return true;

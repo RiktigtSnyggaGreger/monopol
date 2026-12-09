@@ -15,7 +15,7 @@ public class Kortruta : Ruta
 
     public bool ArChans => _arChans;
 
-    public override string LandaPa(Spelare spelare)
+    public override string LandaPa(Spelare spelare, int tarningsslag = 0)
     {
         Kort kort = _kortlek.DraKort();
 

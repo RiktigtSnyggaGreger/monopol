@@ -16,8 +16,29 @@ public class Bank
         spelare.TaEmot(_lonVidGa);
     }
 
-    public void Auktion(Egendom egendom, List<Spelare> spelare)
+    public string Auktion(Egendom egendom, Dictionary<Spelare, int> bud)
     {
-        // TODO: Implementera auktionslogik när spelare väljer att inte köpa en egendom
+        if (!egendom.ArLedig())
+            return $"{egendom.Namn} är inte till salu.";
+        
+        Spelare? vinnare = null;
+        int hogstaBud = 0;
+
+        foreach (var (spelare, belopp) in bud) 
+        {
+            if (spelare.ArBankrutt() || belopp <= 0)
+                continue;
+            if (belopp > hogstaBud && spelare.Pengar() >= belopp)
+            {
+                hogstaBud = belopp;
+                vinnare = spelare;
+            }
+        }
+
+        if (vinnare == null)
+            return $"{egendom.Namn} blev inte såld.";
+
+        vinnare.Kop(egendom, hogstaBud);
+        return $"{vinnare.Namn} köpte {egendom.Namn} för {hogstaBud} kronor.";
     }
 }
