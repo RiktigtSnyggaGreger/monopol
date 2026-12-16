@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Monopol")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc6e6cc3bbdfce53fba7ba20e2e7ca747408a655")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76b982274925f661d79b024e80d2afc4003edf5c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Monopol")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Monopol")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
