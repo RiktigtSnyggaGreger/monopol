@@ -13,9 +13,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\TE4\\Monopol\\Monopol_inli3f0z_wpftmp.csproj",
+      "projectUniqueName": "C:\\TE4\\Monopol\\Monopol.csproj",
       "projectName": "Monopol",
-      "projectPath": "C:\\TE4\\Monopol\\Monopol_inli3f0z_wpftmp.csproj",
+      "projectPath": "C:\\TE4\\Monopol\\Monopol.csproj",
       "packagesPath": "C:\\Users\\edwin.lund\\.nuget\\packages\\",
       "outputPath": "C:\\TE4\\Monopol\\obj\\",
       "projectStyle": "PackageReference",
@@ -72,7 +72,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

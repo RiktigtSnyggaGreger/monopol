@@ -160,7 +160,7 @@ public class Spel
 
     public string BetalaUrFangelse()
     {
-        const int fangelseBoter = 50;
+        const int fangelseBoter = 1000;
 
         if (!_aktuell.IFangelse())
             return $"{_aktuell.Namn} är inte i fängelse.";
@@ -195,7 +195,7 @@ public class Spel
 
         if (_aktuell.RundorIFangelse() >= 3)
         {
-            if (!_aktuell.Betala(50))
+            if (!_aktuell.Betala(1000))
                 return $"{_aktuell.Namn} slog {slag1} + {slag2} (runda 3), hade inte råd med 50 kr i böter och gick i bankrutt!";
 
             _aktuell.LamnaFangelse();

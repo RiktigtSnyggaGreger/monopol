@@ -6,7 +6,7 @@ public class Bank
 {
     private readonly int _lonVidGa;
 
-    public Bank(int lonVidGa = 200)
+    public Bank(int lonVidGa = 4000)
     {
         _lonVidGa = lonVidGa;
     }

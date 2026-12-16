@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monopol_kort valuta="SEK">
+  <kortlek typ="chans" antal="16">
+    <kort id="1" effekt="flytta_till">
+      <text>Gå fram till "Gå". Inkassera 4 000 kr.</text>
+      <destination index="0">Gå</destination>
+      <belopp typ="inkomst">4000</belopp>
+    </kort>
+    <kort id="2" effekt="fangelse">
+      <text>Gå direkt i fängelse. Passera inte "Gå" och inkassera inga pengar.</text>
+      <destination index="10">Fängelse</destination>
+      <passera_ga>false</passera_ga>
+    </kort>
+    <kort id="3" effekt="fri_ur_fangelse">
+      <text>Du slipper ut ur fängelset utan kostnad. Kortet får sparas tills det används eller säljs.</text>
+      <kan_sparas>true</kan_sparas>
+    </kort>
+    <kort id="4" effekt="flytta_till">
+      <text>Gå fram till Norrmalmstorg. Om du passerar "Gå", inkassera 4 000 kr.</text>
+      <destination index="39">Norrmalmstorg</destination>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="5" effekt="flytta_till">
+      <text>Gå fram till Hamngatan. Om du passerar "Gå", inkassera 4 000 kr.</text>
+      <destination index="24">Hamngatan</destination>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="6" effekt="flytta_till">
+      <text>Gå fram till S:t Eriksgatan. Om du passerar "Gå", inkassera 4 000 kr.</text>
+      <destination index="11">S:t Eriksgatan</destination>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="7" effekt="flytta_till">
+      <text>Gör en utflykt till Södra station. Om du passerar "Gå", inkassera 4 000 kr.</text>
+      <destination index="5">Södra station</destination>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="8" effekt="flytta_narmaste">
+      <text>Gå fram till närmaste station. Om den är ledig får du köpa den; om den ägs av någon annan betalar du dubbel hyra.</text>
+      <mal_typ>station</mal_typ>
+      <hyresmultiplikator>2</hyresmultiplikator>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="9" effekt="flytta_narmaste">
+      <text>Gå fram till närmaste station. Om den är ledig får du köpa den; om den ägs av någon annan betalar du dubbel hyra.</text>
+      <mal_typ>station</mal_typ>
+      <hyresmultiplikator>2</hyresmultiplikator>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="10" effekt="flytta_narmaste">
+      <text>Gå fram till närmaste verk. Om det är ledigt får du köpa det; om det ägs slår du tärningarna och betalar ägaren 10 gånger summan.</text>
+      <mal_typ>verk</mal_typ>
+      <tarningsfaktor>10</tarningsfaktor>
+      <passera_ga>true</passera_ga>
+    </kort>
+    <kort id="11" effekt="flytta_steg">
+      <text>Gå tillbaka tre steg.</text>
+      <steg>-3</steg>
+    </kort>
+    <kort id="12" effekt="fastighetsunderhall">
+      <text>Reparera dina fastigheter. Betala 500 kr för varje hus och 2 000 kr för varje hotell du äger.</text>
+      <kostnad_per_hus>500</kostnad_per_hus>
+      <kostnad_per_hotell>2000</kostnad_per_hotell>
+    </kort>
+    <kort id="13" effekt="transaktion_bank">
+      <text>Ditt byggnadslån förfaller. Inkassera 3 000 kr från banken.</text>
+      <belopp typ="inkomst">3000</belopp>
+    </kort>
+    <kort id="14" effekt="transaktion_bank">
+      <text>Banken betalar utdelning. Inkassera 1 000 kr.</text>
+      <belopp typ="inkomst">1000</belopp>
+    </kort>
+    <kort id="15" effekt="transaktion_bank">
+      <text>Böter för fortkörning. Betala 300 kr.</text>
+      <belopp typ="avgift">300</belopp>
+    </kort>
+    <kort id="16" effekt="transaktion_spelare">
+      <text>Du har valts till styrelseordförande. Betala 1 000 kr till varje motspelare.</text>
+      <belopp typ="avgift_per_spelare">1000</belopp>
+    </kort>
+  </kortlek>
+
+  <kortlek typ="allmanning" antal="16">
+    <kort id="1" effekt="flytta_till">
+      <text>Gå fram till "Gå". Inkassera 4 000 kr.</text>
+      <destination index="0">Gå</destination>
+      <belopp typ="inkomst">4000</belopp>
+    </kort>
+    <kort id="2" effekt="fangelse">
+      <text>Gå direkt i fängelse. Passera inte "Gå" och inkassera inga pengar.</text>
+      <destination index="10">Fängelse</destination>
+      <passera_ga>false</passera_ga>
+    </kort>
+    <kort id="3" effekt="fri_ur_fangelse">
+      <text>Du slipper ut ur fängelset utan kostnad. Kortet får sparas tills det används eller säljs.</text>
+      <kan_sparas>true</kan_sparas>
+    </kort>
+    <kort id="4" effekt="transaktion_bank">
+      <text>Banken har räknat fel till din fördel. Inkassera 4 000 kr.</text>
+      <belopp typ="inkomst">4000</belopp>
+    </kort>
+    <kort id="5" effekt="transaktion_bank">
+      <text>Du ärver. Inkassera 2 000 kr.</text>
+      <belopp typ="inkomst">2000</belopp>
+    </kort>
+    <kort id="6" effekt="transaktion_bank">
+      <text>Livförsäkringen förfaller. Inkassera 2 000 kr.</text>
+      <belopp typ="inkomst">2000</belopp>
+    </kort>
+    <kort id="7" effekt="transaktion_bank">
+      <text>Semesterkassan betalas ut. Inkassera 2 000 kr.</text>
+      <belopp typ="inkomst">2000</belopp>
+    </kort>
+    <kort id="8" effekt="transaktion_bank">
+      <text>Försäljning av aktier. Inkassera 1 000 kr.</text>
+      <belopp typ="inkomst">1000</belopp>
+    </kort>
+    <kort id="9" effekt="transaktion_bank">
+      <text>Konsultarvode. Inkassera 500 kr.</text>
+      <belopp typ="inkomst">500</belopp>
+    </kort>
+    <kort id="10" effekt="transaktion_bank">
+      <text>Återbäring på skatten. Inkassera 400 kr.</text>
+      <belopp typ="inkomst">400</belopp>
+    </kort>
+    <kort id="11" effekt="transaktion_bank">
+      <text>Andra pris i en skönhetstävling. Inkassera 200 kr.</text>
+      <belopp typ="inkomst">200</belopp>
+    </kort>
+    <kort id="12" effekt="transaktion_spelare">
+      <text>Det är din födelsedag. Inkassera 200 kr från varje medspelare.</text>
+      <belopp typ="inkomst_per_spelare">200</belopp>
+    </kort>
+    <kort id="13" effekt="transaktion_bank">
+      <text>Sjukhusavgift. Betala 2 000 kr.</text>
+      <belopp typ="avgift">2000</belopp>
+    </kort>
+    <kort id="14" effekt="transaktion_bank">
+      <text>Läkararvode. Betala 1 000 kr.</text>
+      <belopp typ="avgift">1000</belopp>
+    </kort>
+    <kort id="15" effekt="transaktion_bank">
+      <text>Skolavgift. Betala 1 000 kr.</text>
+      <belopp typ="avgift">1000</belopp>
+    </kort>
+    <kort id="16" effekt="fastighetsunderhall">
+      <text>Gatuunderhåll. Betala 800 kr per hus och 2 300 kr per hotell du äger.</text>
+      <kostnad_per_hus>800</kostnad_per_hus>
+      <kostnad_per_hotell>2300</kostnad_per_hotell>
+    </kort>
+  </kortlek>
+</monopol_kort>

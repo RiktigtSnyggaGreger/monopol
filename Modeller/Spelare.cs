@@ -108,6 +108,7 @@ public class Spelare
         _rundorIFangelse = 0;
     }
 
+    // Går Detta och göra till INTE en funktion?
     public void OkaRundorIFangelse()
     {
         _rundorIFangelse++;
@@ -115,8 +116,10 @@ public class Spelare
 
     public bool Flytta(int steg)
     {
+        // Kan INTE flytta baklänges eller till en negativ position. Om spelaren passerar start får den 200 kr.
         if (_position < 0 || steg < 0)
             return false;
+        
 
         _position += steg;
 

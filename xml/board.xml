@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monopol_spelplan valuta="SEK">
+  <ruta index="0" typ="hörn">
+    <namn>Gå</namn>
+    <belopp typ="inkomst">4000</belopp>
+  </ruta>
+  <ruta index="1" typ="gata" farg="brun">
+    <namn>Västerlånggatan</namn>
+    <pris>1200</pris>
+    <byggkostnad>1000</byggkostnad>
+    <hyra obebyggd="40" hus1="200" hus2="600" hus3="1800" hus4="3200" hotell="5000"/>
+    <inteckningsvarde>600</inteckningsvarde>
+  </ruta>
+  <ruta index="2" typ="allmanning">
+    <namn>Allmänning</namn>
+  </ruta>
+  <ruta index="3" typ="gata" farg="brun">
+    <namn>Hornsgatan</namn>
+    <pris>1200</pris>
+    <byggkostnad>1000</byggkostnad>
+    <hyra obebyggd="80" hus1="400" hus2="1200" hus3="3600" hus4="6400" hotell="9000"/>
+    <inteckningsvarde>600</inteckningsvarde>
+  </ruta>
+  <ruta index="4" typ="skatt">
+    <namn>Inkomstskatt</namn>
+    <belopp typ="avgift">4000</belopp>
+  </ruta>
+  <ruta index="5" typ="station">
+    <namn>Södra station</namn>
+    <pris>4000</pris>
+    <hyra antal1="500" antal2="1000" antal3="2000" antal4="4000"/>
+    <inteckningsvarde>2000</inteckningsvarde>
+  </ruta>
+  <ruta index="6" typ="gata" farg="ljusbla">
+    <namn>Folkungagatan</namn>
+    <pris>2000</pris>
+    <byggkostnad>1000</byggkostnad>
+    <hyra obebyggd="120" hus1="600" hus2="1800" hus3="5400" hus4="8000" hotell="11000"/>
+    <inteckningsvarde>1000</inteckningsvarde>
+  </ruta>
+  <ruta index="7" typ="chans">
+    <namn>Chans</namn>
+  </ruta>
+  <ruta index="8" typ="gata" farg="ljusbla">
+    <namn>Götgatan</namn>
+    <pris>2000</pris>
+    <byggkostnad>1000</byggkostnad>
+    <hyra obebyggd="120" hus1="600" hus2="1800" hus3="5400" hus4="8000" hotell="11000"/>
+    <inteckningsvarde>1000</inteckningsvarde>
+  </ruta>
+  <ruta index="9" typ="gata" farg="ljusbla">
+    <namn>Ringvägen</namn>
+    <pris>2400</pris>
+    <byggkostnad>1000</byggkostnad>
+    <hyra obebyggd="160" hus1="800" hus2="2000" hus3="6000" hus4="9000" hotell="12000"/>
+    <inteckningsvarde>1200</inteckningsvarde>
+  </ruta>
+  <ruta index="10" typ="hörn">
+    <namn>Fängelse / På besök</namn>
+    <borgen>1000</borgen>
+  </ruta>
+  <ruta index="11" typ="gata" farg="rosa">
+    <namn>S:t Eriksgatan</namn>
+    <pris>2800</pris>
+    <byggkostnad>2000</byggkostnad>
+    <hyra obebyggd="200" hus1="1000" hus2="3000" hus3="9000" hus4="12500" hotell="15000"/>
+    <inteckningsvarde>1400</inteckningsvarde>
+  </ruta>
+  <ruta index="12" typ="verk">
+    <namn>Elverket</namn>
+    <pris>3000</pris>
+    <hyra faktor_ett_verk="80" faktor_tva_verk="200"/>
+    <inteckningsvarde>1500</inteckningsvarde>
+  </ruta>
+  <ruta index="13" typ="gata" farg="rosa">
+    <namn>Odengatan</namn>
+    <pris>2800</pris>
+    <byggkostnad>2000</byggkostnad>
+    <hyra obebyggd="200" hus1="1000" hus2="3000" hus3="9000" hus4="12500" hotell="15000"/>
+    <inteckningsvarde>1400</inteckningsvarde>
+  </ruta>
+  <ruta index="14" typ="gata" farg="rosa">
+    <namn>Valhallavägen</namn>
+    <pris>3200</pris>
+    <byggkostnad>2000</byggkostnad>
+    <hyra obebyggd="240" hus1="1200" hus2="3600" hus3="10000" hus4="14000" hotell="18000"/>
+    <inteckningsvarde>1600</inteckningsvarde>
+  </ruta>
+  <ruta index="15" typ="station">
+    <namn>Östra station</namn>
+    <pris>4000</pris>
+    <hyra antal1="500" antal2="1000" antal3="2000" antal4="4000"/>
+    <inteckningsvarde>2000</inteckningsvarde>
+  </ruta>
+  <ruta index="16" typ="gata" farg="orange">
+    <namn>Sturegatan</namn>
+    <pris>3600</pris>
+    <byggkostnad>2000</byggkostnad>
+    <hyra obebyggd="280" hus1="1400" hus2="4000" hus3="11000" hus4="15000" hotell="19000"/>
+    <inteckningsvarde>1800</inteckningsvarde>
+  </ruta>
+  <ruta index="17" typ="allmanning">
+    <namn>Allmänning</namn>
+  </ruta>
+  <ruta index="18" typ="gata" farg="orange">
+    <namn>Karlavägen</namn>
+    <pris>3600</pris>
+    <byggkostnad>2000</byggkostnad>
+    <hyra obebyggd="280" hus1="1400" hus2="4000" hus3="11000" hus4="15000" hotell="19000"/>
+    <inteckningsvarde>1800</inteckningsvarde>
+  </ruta>
+  <ruta index="19" typ="gata" farg="orange">
+    <namn>Narvavägen</namn>
+    <pris>4000</pris>
+    <byggkostnad>2000</byggkostnad>
+    <hyra obebyggd="320" hus1="1600" hus2="4400" hus3="12000" hus4="16000" hotell="20000"/>
+    <inteckningsvarde>2000</inteckningsvarde>
+  </ruta>
+  <ruta index="20" typ="hörn">
+    <namn>Fri parkering</namn>
+  </ruta>
+  <ruta index="21" typ="gata" farg="rod">
+    <namn>Strandvägen</namn>
+    <pris>4400</pris>
+    <byggkostnad>3000</byggkostnad>
+    <hyra obebyggd="360" hus1="1800" hus2="5000" hus3="14000" hus4="17500" hotell="21000"/>
+    <inteckningsvarde>2200</inteckningsvarde>
+  </ruta>
+  <ruta index="22" typ="chans">
+    <namn>Chans</namn>
+  </ruta>
+  <ruta index="23" typ="gata" farg="rod">
+    <namn>Kungsträdgårdsgatan</namn>
+    <pris>4400</pris>
+    <byggkostnad>3000</byggkostnad>
+    <hyra obebyggd="360" hus1="1800" hus2="5000" hus3="14000" hus4="17500" hotell="21000"/>
+    <inteckningsvarde>2200</inteckningsvarde>
+  </ruta>
+  <ruta index="24" typ="gata" farg="rod">
+    <namn>Hamngatan</namn>
+    <pris>4800</pris>
+    <byggkostnad>3000</byggkostnad>
+    <hyra obebyggd="400" hus1="2000" hus2="6000" hus3="15000" hus4="18500" hotell="22000"/>
+    <inteckningsvarde>2400</inteckningsvarde>
+  </ruta>
+  <ruta index="25" typ="station">
+    <namn>Centralstation</namn>
+    <pris>4000</pris>
+    <hyra antal1="500" antal2="1000" antal3="2000" antal4="4000"/>
+    <inteckningsvarde>2000</inteckningsvarde>
+  </ruta>
+  <ruta index="26" typ="gata" farg="gul">
+    <namn>Vasagatan</namn>
+    <pris>5200</pris>
+    <byggkostnad>3000</byggkostnad>
+    <hyra obebyggd="440" hus1="2200" hus2="6600" hus3="16000" hus4="19500" hotell="23000"/>
+    <inteckningsvarde>2600</inteckningsvarde>
+  </ruta>
+  <ruta index="27" typ="gata" farg="gul">
+    <namn>Kungsgatan</namn>
+    <pris>5200</pris>
+    <byggkostnad>3000</byggkostnad>
+    <hyra obebyggd="440" hus1="2200" hus2="6600" hus3="16000" hus4="19500" hotell="23000"/>
+    <inteckningsvarde>2600</inteckningsvarde>
+  </ruta>
+  <ruta index="28" typ="verk">
+    <namn>Vattenledningsverket</namn>
+    <pris>3000</pris>
+    <hyra faktor_ett_verk="80" faktor_tva_verk="200"/>
+    <inteckningsvarde>1500</inteckningsvarde>
+  </ruta>
+  <ruta index="29" typ="gata" farg="gul">
+    <namn>Stureplan</namn>
+    <pris>5600</pris>
+    <byggkostnad>3000</byggkostnad>
+    <hyra obebyggd="480" hus1="2400" hus2="7200" hus3="17000" hus4="20500" hotell="24000"/>
+    <inteckningsvarde>2800</inteckningsvarde>
+  </ruta>
+  <ruta index="30" typ="hörn">
+    <namn>Gå i fängelse</namn>
+  </ruta>
+  <ruta index="31" typ="gata" farg="gron">
+    <namn>Gustav Adolfs torg</namn>
+    <pris>6000</pris>
+    <byggkostnad>4000</byggkostnad>
+    <hyra obebyggd="520" hus1="2600" hus2="7800" hus3="18000" hus4="22000" hotell="25500"/>
+    <inteckningsvarde>3000</inteckningsvarde>
+  </ruta>
+  <ruta index="32" typ="gata" farg="gron">
+    <namn>Drottninggatan</namn>
+    <pris>6000</pris>
+    <byggkostnad>4000</byggkostnad>
+    <hyra obebyggd="520" hus1="2600" hus2="7800" hus3="18000" hus4="22000" hotell="25500"/>
+    <inteckningsvarde>3000</inteckningsvarde>
+  </ruta>
+  <ruta index="33" typ="allmanning">
+    <namn>Allmänning</namn>
+  </ruta>
+  <ruta index="34" typ="gata" farg="gron">
+    <namn>Diplomatstaden</namn>
+    <pris>6400</pris>
+    <byggkostnad>4000</byggkostnad>
+    <hyra obebyggd="560" hus1="3000" hus2="9000" hus3="20000" hus4="24000" hotell="28000"/>
+    <inteckningsvarde>3200</inteckningsvarde>
+  </ruta>
+  <ruta index="35" typ="station">
+    <namn>Norra station</namn>
+    <pris>4000</pris>
+    <hyra antal1="500" antal2="1000" antal3="2000" antal4="4000"/>
+    <inteckningsvarde>2000</inteckningsvarde>
+  </ruta>
+  <ruta index="36" typ="chans">
+    <namn>Chans</namn>
+  </ruta>
+  <ruta index="37" typ="gata" farg="morkbla">
+    <namn>Centrum</namn>
+    <pris>7000</pris>
+    <byggkostnad>4000</byggkostnad>
+    <hyra obebyggd="700" hus1="3500" hus2="10000" hus3="22000" hus4="26000" hotell="30000"/>
+    <inteckningsvarde>3500</inteckningsvarde>
+  </ruta>
+  <ruta index="38" typ="skatt">
+    <namn>Extra skatt</namn>
+    <belopp typ="avgift">2000</belopp>
+  </ruta>
+  <ruta index="39" typ="gata" farg="morkbla">
+    <namn>Norrmalmstorg</namn>
+    <pris>8000</pris>
+    <byggkostnad>4000</byggkostnad>
+    <hyra obebyggd="1000" hus1="4000" hus2="12000" hus3="28000" hus4="34000" hotell="40000"/>
+    <inteckningsvarde>4000</inteckningsvarde>
+  </ruta>
+</monopol_spelplan>
